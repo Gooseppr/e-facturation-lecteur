@@ -1,0 +1,126 @@
+{
+  "$comment": "Catalogue des diagnostics v1.0 (DATA_CONTRACT §8.2). Un code ne change jamais de sens et n'est jamais réutilisé. Les messages ne font pas partie de la parité.",
+  "contrat_version": "1.0.0",
+  "codes": [
+    {
+      "code": "LECT_FICHIER_VIDE",
+      "gravite": "bloquant",
+      "message": "Le fichier est vide."
+    },
+    {
+      "code": "LECT_FICHIER_TROP_VOLUMINEUX",
+      "gravite": "bloquant",
+      "message": "Le fichier dépasse la taille maximale acceptée par le lecteur."
+    },
+    {
+      "code": "LECT_FORMAT_NON_RECONNU",
+      "gravite": "bloquant",
+      "message": "Ce fichier n'est ni une facture XML (UBL ou CII), ni un PDF Factur-X."
+    },
+    {
+      "code": "LECT_SYNTAXE_NON_PRISE_EN_CHARGE",
+      "gravite": "bloquant",
+      "message": "Ce format de facture (par exemple ZUGFeRD 1.0) est reconnu, mais pas encore pris en charge."
+    },
+    {
+      "code": "LECT_PDF_ILLISIBLE",
+      "gravite": "bloquant",
+      "message": "Ce PDF est endommagé ou incomplet : il n'a pas pu être lu."
+    },
+    {
+      "code": "LECT_PDF_CHIFFRE",
+      "gravite": "bloquant",
+      "message": "Ce PDF est chiffré. Une facture Factur-X ne doit pas l'être ; son contenu n'a pas été lu."
+    },
+    {
+      "code": "LECT_PDF_SANS_XML_FACTURX",
+      "gravite": "bloquant",
+      "message": "Ce PDF ne contient pas de données de facture électronique (pièce jointe factur-x.xml). C'est probablement une facture PDF classique."
+    },
+    {
+      "code": "LECT_FX_PLUSIEURS_XML",
+      "gravite": "bloquant",
+      "message": "Ce PDF contient plusieurs fichiers de données de facture. Pour éviter toute ambiguïté, aucun n'a été lu."
+    },
+    {
+      "code": "LECT_FX_NOM_PJ_NON_PRIS_EN_CHARGE",
+      "gravite": "bloquant",
+      "message": "Ce PDF contient des données de facture sous un nom de fichier (ZUGFeRD ou XRechnung) que ce lecteur ne prend pas encore en charge."
+    },
+    {
+      "code": "LECT_FX_SYNTAXE_INATTENDUE",
+      "gravite": "bloquant",
+      "message": "Le PDF contient un fichier de données, mais pas au format attendu pour Factur-X (CII)."
+    },
+    {
+      "code": "LECT_PDF_AUTRES_PIECES_JOINTES",
+      "gravite": "information",
+      "message": "Le PDF contient d'autres pièces jointes, qui n'ont pas été lues."
+    },
+    {
+      "code": "LECT_XML_ENCODAGE_NON_PRIS_EN_CHARGE",
+      "gravite": "bloquant",
+      "message": "Ce fichier XML n'est pas encodé en UTF-8, le seul encodage pris en charge."
+    },
+    {
+      "code": "LECT_XML_MAL_FORME",
+      "gravite": "bloquant",
+      "message": "Ce fichier XML est mal formé : il n'a pas pu être lu."
+    },
+    {
+      "code": "LECT_XML_DOCTYPE_INTERDIT",
+      "gravite": "bloquant",
+      "message": "Ce fichier XML contient une déclaration (DOCTYPE) qui n'a pas sa place dans une facture électronique. Par sécurité, il n'a pas été lu."
+    },
+    {
+      "code": "LECT_XML_TROP_PROFOND",
+      "gravite": "bloquant",
+      "message": "Ce fichier XML a une structure anormalement imbriquée. Par sécurité, il n'a pas été lu."
+    },
+    {
+      "code": "LECT_XML_TROP_D_ELEMENTS",
+      "gravite": "bloquant",
+      "message": "Ce fichier XML contient un nombre anormalement élevé d'éléments. Par sécurité, il n'a pas été lu."
+    },
+    {
+      "code": "LECT_PROFIL_ANCIEN_NON_PRIS_EN_CHARGE",
+      "gravite": "bloquant",
+      "message": "Cette facture utilise une ancienne version du format (antérieure à la notation actuelle). Ce lecteur ne la prend pas en charge."
+    },
+    {
+      "code": "LECT_PROFIL_INCONNU",
+      "gravite": "avertissement",
+      "message": "Le profil déclaré par la facture n'est pas reconnu."
+    },
+    {
+      "code": "LECT_VALEUR_FORMAT_INATTENDU",
+      "gravite": "avertissement",
+      "message": "Une valeur (date ou montant) n'a pas la forme attendue : elle est affichée telle quelle."
+    },
+    {
+      "code": "LECT_CHAMP_REPETE",
+      "gravite": "avertissement",
+      "message": "Une donnée attendue une seule fois apparaît plusieurs fois : seule la première est affichée."
+    },
+    {
+      "code": "LECT_CHAMP_VIDE",
+      "gravite": "information",
+      "message": "Une donnée est présente dans le fichier mais vide."
+    },
+    {
+      "code": "LECT_DATE_AVEC_FUSEAU",
+      "gravite": "information",
+      "message": "Une date contient un fuseau horaire, qui n'est pas affiché."
+    },
+    {
+      "code": "LECT_DELAI_DEPASSE",
+      "gravite": "bloquant",
+      "message": "La lecture du PDF a pris trop de temps et a été abandonnée."
+    },
+    {
+      "code": "LECT_ERREUR_INTERNE",
+      "gravite": "bloquant",
+      "message": "Une erreur inattendue s'est produite pendant la lecture."
+    }
+  ]
+}

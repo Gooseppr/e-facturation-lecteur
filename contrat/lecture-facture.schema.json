@@ -1,0 +1,721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:e-facturation:contrat:lecture-facture:1.0.0",
+  "title": "Résultat de lecture de facture",
+  "description": "Contrat v1.0.0 (docs/DATA_CONTRACT.md). Produit à l'identique par le lecteur web et le moteur Python.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contrat_version",
+    "statut_lecture",
+    "fichier",
+    "detection",
+    "document",
+    "diagnostics",
+    "execution"
+  ],
+  "properties": {
+    "contrat_version": {
+      "const": "1.0.0"
+    },
+    "statut_lecture": {
+      "enum": [
+        "lu",
+        "lu_avec_avertissements",
+        "non_lu"
+      ]
+    },
+    "fichier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nom",
+        "taille_octets",
+        "sha256",
+        "type_detecte"
+      ],
+      "properties": {
+        "nom": {
+          "type": "string"
+        },
+        "taille_octets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "type_detecte": {
+          "enum": [
+            "pdf",
+            "xml",
+            "inconnu"
+          ]
+        }
+      }
+    },
+    "detection": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/detection"
+        }
+      ]
+    },
+    "document": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/document"
+        }
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outil",
+        "outil_version",
+        "duree_ms",
+        "contrat_sha256"
+      ],
+      "properties": {
+        "outil": {
+          "enum": [
+            "lecteur-web",
+            "moteur-python"
+          ]
+        },
+        "outil_version": {
+          "type": "string"
+        },
+        "duree_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "contrat_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "statut_lecture": {
+            "const": "non_lu"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "document": {
+            "type": "null"
+          },
+          "diagnostics": {
+            "contains": {
+              "properties": {
+                "gravite": {
+                  "const": "bloquant"
+                }
+              }
+            },
+            "minContains": 1,
+            "maxContains": 1
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "document": {
+            "type": "object"
+          },
+          "detection": {
+            "type": "object"
+          },
+          "diagnostics": {
+            "items": {
+              "properties": {
+                "gravite": {
+                  "enum": [
+                    "avertissement",
+                    "information"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "statut_lecture": {
+            "const": "lu"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "diagnostics": {
+            "items": {
+              "properties": {
+                "gravite": {
+                  "const": "information"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "statut_lecture": {
+            "const": "lu_avec_avertissements"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "diagnostics": {
+            "contains": {
+              "properties": {
+                "gravite": {
+                  "const": "avertissement"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conteneur",
+        "piece_jointe",
+        "pieces_jointes_pdf",
+        "verifications_conteneur",
+        "syntaxe",
+        "type_document_racine",
+        "specification_declaree",
+        "profil_declare",
+        "encodage",
+        "bom"
+      ],
+      "properties": {
+        "conteneur": {
+          "enum": [
+            "xml",
+            "pdf"
+          ]
+        },
+        "piece_jointe": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "nom",
+                "taille_octets"
+              ],
+              "properties": {
+                "nom": {
+                  "type": "string"
+                },
+                "taille_octets": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "pieces_jointes_pdf": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "verifications_conteneur": {
+          "enum": [
+            "non_effectuees",
+            null
+          ]
+        },
+        "syntaxe": {
+          "enum": [
+            "UBL",
+            "CII"
+          ]
+        },
+        "type_document_racine": {
+          "enum": [
+            "Invoice",
+            "CreditNote",
+            "CrossIndustryInvoice"
+          ]
+        },
+        "specification_declaree": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profil_declare": {
+          "enum": [
+            "FACTURX_MINIMUM",
+            "FACTURX_BASIC_WL",
+            "FACTURX_BASIC",
+            "EN16931",
+            "FACTURX_EXTENDED",
+            "EXTENDED_CTC_FR",
+            "AUTRE_SPECIFICATION_EN16931",
+            "INCONNU"
+          ]
+        },
+        "encodage": {
+          "const": "UTF-8"
+        },
+        "bom": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "conteneur": {
+                "const": "pdf"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "piece_jointe": {
+                "type": "object"
+              },
+              "pieces_jointes_pdf": {
+                "type": "array"
+              },
+              "verifications_conteneur": {
+                "const": "non_effectuees"
+              },
+              "syntaxe": {
+                "const": "CII"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "piece_jointe": {
+                "type": "null"
+              },
+              "pieces_jointes_pdf": {
+                "type": "null"
+              },
+              "verifications_conteneur": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "champs",
+        "nombre_lignes"
+      ],
+      "properties": {
+        "champs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "BT-1",
+            "BT-2",
+            "BT-3",
+            "BT-5",
+            "BT-9",
+            "BT-10",
+            "BT-13",
+            "BT-22",
+            "BT-23",
+            "BT-24",
+            "BT-27",
+            "BT-28",
+            "BT-30",
+            "BT-31",
+            "BT-34",
+            "BT-35",
+            "BT-37",
+            "BT-38",
+            "BT-40",
+            "BT-44",
+            "BT-47",
+            "BT-48",
+            "BT-49",
+            "BT-50",
+            "BT-52",
+            "BT-53",
+            "BT-55",
+            "BT-106",
+            "BT-107",
+            "BT-108",
+            "BT-109",
+            "BT-110",
+            "BT-112",
+            "BT-113",
+            "BT-115",
+            "BG-23"
+          ],
+          "properties": {
+            "BT-1": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-2": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-3": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-5": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-9": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-10": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-13": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-22": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/champ"
+              }
+            },
+            "BT-23": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-24": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-27": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-28": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-30": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-31": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-34": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-35": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-37": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-38": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-40": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-44": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-47": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-48": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-49": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-50": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-52": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-53": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-55": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-106": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-107": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-108": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-109": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-110": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-112": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-113": {
+              "$ref": "#/$defs/champ"
+            },
+            "BT-115": {
+              "$ref": "#/$defs/champ"
+            },
+            "BG-23": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "BT-116",
+                  "BT-117",
+                  "BT-118",
+                  "BT-119",
+                  "BT-120"
+                ],
+                "properties": {
+                  "BT-116": {
+                    "$ref": "#/$defs/champ"
+                  },
+                  "BT-117": {
+                    "$ref": "#/$defs/champ"
+                  },
+                  "BT-118": {
+                    "$ref": "#/$defs/champ"
+                  },
+                  "BT-119": {
+                    "$ref": "#/$defs/champ"
+                  },
+                  "BT-120": {
+                    "$ref": "#/$defs/champ"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nombre_lignes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "champ": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statut",
+        "valeur",
+        "brut",
+        "attributs",
+        "provenance"
+      ],
+      "properties": {
+        "statut": {
+          "enum": [
+            "present",
+            "absent",
+            "format_inattendu"
+          ]
+        },
+        "valeur": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "brut": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attributs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(/[a-z]+:[A-Za-z0-9]+(\\[[1-9][0-9]*\\])?)+$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "statut": {
+                "const": "present"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valeur": {
+                "type": "string"
+              },
+              "brut": {
+                "type": "string"
+              },
+              "provenance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "statut": {
+                "const": "format_inattendu"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valeur": {
+                "type": "null"
+              },
+              "brut": {
+                "type": "string"
+              },
+              "provenance": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "statut": {
+                "const": "absent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valeur": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "gravite",
+        "message",
+        "details",
+        "champ"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "LECT_FICHIER_VIDE",
+            "LECT_FICHIER_TROP_VOLUMINEUX",
+            "LECT_FORMAT_NON_RECONNU",
+            "LECT_SYNTAXE_NON_PRISE_EN_CHARGE",
+            "LECT_PDF_ILLISIBLE",
+            "LECT_PDF_CHIFFRE",
+            "LECT_PDF_SANS_XML_FACTURX",
+            "LECT_FX_PLUSIEURS_XML",
+            "LECT_FX_NOM_PJ_NON_PRIS_EN_CHARGE",
+            "LECT_FX_SYNTAXE_INATTENDUE",
+            "LECT_PDF_AUTRES_PIECES_JOINTES",
+            "LECT_XML_ENCODAGE_NON_PRIS_EN_CHARGE",
+            "LECT_XML_MAL_FORME",
+            "LECT_XML_DOCTYPE_INTERDIT",
+            "LECT_XML_TROP_PROFOND",
+            "LECT_XML_TROP_D_ELEMENTS",
+            "LECT_PROFIL_ANCIEN_NON_PRIS_EN_CHARGE",
+            "LECT_PROFIL_INCONNU",
+            "LECT_VALEUR_FORMAT_INATTENDU",
+            "LECT_CHAMP_REPETE",
+            "LECT_CHAMP_VIDE",
+            "LECT_DATE_AVEC_FUSEAU",
+            "LECT_DELAI_DEPASSE",
+            "LECT_ERREUR_INTERNE"
+          ]
+        },
+        "gravite": {
+          "enum": [
+            "bloquant",
+            "avertissement",
+            "information"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object"
+        },
+        "champ": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^BT-[0-9]+$"
+        }
+      }
+    }
+  }
+}

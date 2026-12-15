@@ -1,0 +1,13 @@
+Lecteur de factures électroniques (Factur-X, UBL, CII)
+Copyright 2026 PPR-Solution
+
+Notre code original (index.html, lecteur-web/lecteur.css, lecteur-web/src/, contrat/) est distribué sous la licence
+Apache, version 2.0 (fichier LICENSE).
+
+Ce paquet contient pdf.js (pdfjs-dist 6.5.438), Copyright 2024 Mozilla Foundation, sous licence Apache, version 2.0
+(lecteur-web/vendor/pdfjs/LICENSE). Le fichier lecteur-web/vendor/pdfjs/pdf.worker.min.mjs a été modifié : plafond de
+décompression par flux, décrit dans lecteur-web/vendor/pdfjs/PROVENANCE.md et signalé en tête du fichier.
+
+Ce paquet contient les polices Bricolage Grotesque (Copyright 2022 The Bricolage Grotesque Project Authors) et
+IBM Plex Sans et IBM Plex Mono (Copyright 2019 IBM Corp.), sous licence SIL Open Font License 1.1, non modifiées
+(lecteur-web/polices/, licences jointes dans ce dossier, provenance dans lecteur-web/polices/PROVENANCE.md).

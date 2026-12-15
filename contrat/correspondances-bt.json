@@ -1,0 +1,712 @@
+{
+  "$comment": "Source unique des correspondances BT → XPath (DATA_CONTRACT §6). XPath 1.0, relatifs à l'élément racine. Champs d'un groupe : relatifs au nœud du groupe. Mesures : étude du 22/11/2026 (148 CII, 61 UBL).",
+  "contrat_version": "1.0.0",
+  "espaces_de_noms": {
+    "rsm": "urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100",
+    "ram": "urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100",
+    "udt": "urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100",
+    "ubl": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+    "cn": "urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2",
+    "cac": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
+    "cbc": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+  },
+  "champs": [
+    {
+      "id": "BT-1",
+      "libelle": "Numéro de facture",
+      "type": "identifiant",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:ExchangedDocument/ram:ID",
+      "ubl": "cbc:ID",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-2",
+      "libelle": "Date d'émission",
+      "type": "date",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:ExchangedDocument/ram:IssueDateTime/udt:DateTimeString",
+      "ubl": "cbc:IssueDate",
+      "attributs": [
+        "format"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-3",
+      "libelle": "Code de type de document",
+      "type": "code",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:ExchangedDocument/ram:TypeCode",
+      "ubl": "cbc:InvoiceTypeCode",
+      "ubl_creditnote": "cbc:CreditNoteTypeCode",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-5",
+      "libelle": "Devise de la facture",
+      "type": "code",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:InvoiceCurrencyCode",
+      "ubl": "cbc:DocumentCurrencyCode",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-9",
+      "libelle": "Date d'échéance",
+      "type": "date",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradePaymentTerms/ram:DueDateDateTime/udt:DateTimeString",
+      "ubl": "cbc:DueDate",
+      "ubl_creditnote": "cac:PaymentMeans/cbc:PaymentDueDate",
+      "attributs": [
+        "format"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 95,
+        "occurrences_ubl": 36,
+        "oracle": "CII : 94 + 1 écart expliqué (plusieurs échéances en EXTENDED) ; UBL : 100 %"
+      }
+    },
+    {
+      "id": "BT-10",
+      "libelle": "Référence de l'acheteur",
+      "type": "texte",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerReference",
+      "ubl": "cbc:BuyerReference",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 56,
+        "occurrences_ubl": 26,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-13",
+      "libelle": "Référence du bon de commande",
+      "type": "identifiant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerOrderReferencedDocument/ram:IssuerAssignedID",
+      "ubl": "cac:OrderReference/cbc:ID",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 82,
+        "occurrences_ubl": 28,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-22",
+      "libelle": "Note (texte)",
+      "type": "texte",
+      "cardinalite": "0..n",
+      "niveau": "B",
+      "cii": "rsm:ExchangedDocument/ram:IncludedNote/ram:Content",
+      "ubl": "cbc:Note",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 132,
+        "occurrences_ubl": 55,
+        "oracle": "CII : 100 % ; UBL : texte brut, préfixe #CODE# non interprété (écart spécifié, O-18)"
+      }
+    },
+    {
+      "id": "BT-23",
+      "libelle": "Type de processus métier",
+      "type": "texte",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:ExchangedDocumentContext/ram:BusinessProcessSpecifiedDocumentContextParameter/ram:ID",
+      "ubl": "cbc:ProfileID",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 60,
+        "occurrences_ubl": 51,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-24",
+      "libelle": "Identifiant de spécification",
+      "type": "identifiant",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:ExchangedDocumentContext/ram:GuidelineSpecifiedDocumentContextParameter/ram:ID",
+      "ubl": "cbc:CustomizationID",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-27",
+      "libelle": "Raison sociale du vendeur",
+      "type": "texte",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:Name",
+      "ubl": "cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-28",
+      "libelle": "Nom commercial du vendeur",
+      "type": "texte",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:TradingBusinessName",
+      "ubl": "cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 41,
+        "occurrences_ubl": 43,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-30",
+      "libelle": "Immatriculation légale du vendeur",
+      "type": "identifiant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedLegalOrganization/ram:ID",
+      "ubl": "cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+      "attributs": [
+        "schemeID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 77,
+        "occurrences_ubl": 30,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-31",
+      "libelle": "Numéro de TVA du vendeur",
+      "type": "identifiant",
+      "cardinalite": "0..1",
+      "niveau": "A",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:SpecifiedTaxRegistration/ram:ID[@schemeID='VA']",
+      "ubl": "cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 144,
+        "occurrences_ubl": 60,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-34",
+      "libelle": "Adresse électronique du vendeur",
+      "type": "identifiant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:URIUniversalCommunication/ram:URIID",
+      "ubl": "cac:AccountingSupplierParty/cac:Party/cbc:EndpointID",
+      "attributs": [
+        "schemeID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 55,
+        "occurrences_ubl": 28,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-35",
+      "libelle": "Adresse du vendeur — ligne 1",
+      "type": "texte",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:LineOne",
+      "ubl": "cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 142,
+        "occurrences_ubl": 59,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-37",
+      "libelle": "Adresse du vendeur — ville",
+      "type": "texte",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:CityName",
+      "ubl": "cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 142,
+        "occurrences_ubl": 59,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-38",
+      "libelle": "Adresse du vendeur — code postal",
+      "type": "texte",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:PostcodeCode",
+      "ubl": "cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 142,
+        "occurrences_ubl": 59,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-40",
+      "libelle": "Adresse du vendeur — pays",
+      "type": "code",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:SellerTradeParty/ram:PostalTradeAddress/ram:CountryID",
+      "ubl": "cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-44",
+      "libelle": "Raison sociale de l'acheteur",
+      "type": "texte",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:Name",
+      "ubl": "cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-47",
+      "libelle": "Immatriculation légale de l'acheteur",
+      "type": "identifiant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:SpecifiedLegalOrganization/ram:ID",
+      "ubl": "cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID",
+      "attributs": [
+        "schemeID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 64,
+        "occurrences_ubl": 24,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-48",
+      "libelle": "Numéro de TVA de l'acheteur",
+      "type": "identifiant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:SpecifiedTaxRegistration/ram:ID[@schemeID='VA']",
+      "ubl": "cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID='VAT']/cbc:CompanyID",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 76,
+        "occurrences_ubl": 28,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-49",
+      "libelle": "Adresse électronique de l'acheteur",
+      "type": "identifiant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:URIUniversalCommunication/ram:URIID",
+      "ubl": "cac:AccountingCustomerParty/cac:Party/cbc:EndpointID",
+      "attributs": [
+        "schemeID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 56,
+        "occurrences_ubl": 28,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-50",
+      "libelle": "Adresse de l'acheteur — ligne 1",
+      "type": "texte",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:LineOne",
+      "ubl": "cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 142,
+        "occurrences_ubl": 59,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-52",
+      "libelle": "Adresse de l'acheteur — ville",
+      "type": "texte",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:CityName",
+      "ubl": "cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 142,
+        "occurrences_ubl": 59,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-53",
+      "libelle": "Adresse de l'acheteur — code postal",
+      "type": "texte",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:PostcodeCode",
+      "ubl": "cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 142,
+        "occurrences_ubl": 59,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-55",
+      "libelle": "Adresse de l'acheteur — pays",
+      "type": "code",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:PostalTradeAddress/ram:CountryID",
+      "ubl": "cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+      "attributs": [],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-106",
+      "libelle": "Somme des montants nets des lignes",
+      "type": "montant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:LineTotalAmount",
+      "ubl": "cac:LegalMonetaryTotal/cbc:LineExtensionAmount",
+      "attributs": [
+        "currencyID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 141,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-107",
+      "libelle": "Total des remises",
+      "type": "montant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:AllowanceTotalAmount",
+      "ubl": "cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount",
+      "attributs": [
+        "currencyID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 104,
+        "occurrences_ubl": 40,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-108",
+      "libelle": "Total des frais",
+      "type": "montant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:ChargeTotalAmount",
+      "ubl": "cac:LegalMonetaryTotal/cbc:ChargeTotalAmount",
+      "attributs": [
+        "currencyID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 106,
+        "occurrences_ubl": 43,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-109",
+      "libelle": "Total hors TVA",
+      "type": "montant",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxBasisTotalAmount",
+      "ubl": "cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount",
+      "attributs": [
+        "currencyID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-110",
+      "libelle": "Total de la TVA",
+      "type": "montant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TaxTotalAmount[@currencyID = ../../ram:InvoiceCurrencyCode]",
+      "ubl": "cac:TaxTotal/cbc:TaxAmount[@currencyID = ../../cbc:DocumentCurrencyCode]",
+      "attributs": [
+        "currencyID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 146,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-112",
+      "libelle": "Total TTC",
+      "type": "montant",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:GrandTotalAmount",
+      "ubl": "cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+      "attributs": [
+        "currencyID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-113",
+      "libelle": "Montant déjà payé",
+      "type": "montant",
+      "cardinalite": "0..1",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:TotalPrepaidAmount",
+      "ubl": "cac:LegalMonetaryTotal/cbc:PrepaidAmount",
+      "attributs": [
+        "currencyID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 113,
+        "occurrences_ubl": 42,
+        "oracle": "100 %"
+      }
+    },
+    {
+      "id": "BT-115",
+      "libelle": "Montant à payer",
+      "type": "montant",
+      "cardinalite": "1..1",
+      "niveau": "A",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:SpecifiedTradeSettlementHeaderMonetarySummation/ram:DuePayableAmount",
+      "ubl": "cac:LegalMonetaryTotal/cbc:PayableAmount",
+      "attributs": [
+        "currencyID"
+      ],
+      "mesure": {
+        "date": "2026-11-22",
+        "occurrences_cii": 148,
+        "occurrences_ubl": 61,
+        "oracle": "100 %"
+      }
+    }
+  ],
+  "groupes": [
+    {
+      "id": "BG-23",
+      "libelle": "Ventilation de la TVA",
+      "cardinalite": "0..n",
+      "niveau": "B",
+      "cii": "rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeSettlement/ram:ApplicableTradeTax",
+      "ubl": "cac:TaxTotal/cac:TaxSubtotal",
+      "champs": [
+        {
+          "id": "BT-116",
+          "libelle": "Base imposable",
+          "type": "montant",
+          "cardinalite": "1..1",
+          "niveau": "B",
+          "cii": "ram:BasisAmount",
+          "ubl": "cbc:TaxableAmount",
+          "attributs": [
+            "currencyID"
+          ],
+          "mesure": {
+            "date": "2026-11-22",
+            "occurrences_cii": 141,
+            "occurrences_ubl": 61,
+            "oracle": "100 %"
+          }
+        },
+        {
+          "id": "BT-117",
+          "libelle": "Montant de TVA",
+          "type": "montant",
+          "cardinalite": "1..1",
+          "niveau": "B",
+          "cii": "ram:CalculatedAmount",
+          "ubl": "cbc:TaxAmount",
+          "attributs": [
+            "currencyID"
+          ],
+          "mesure": {
+            "date": "2026-11-22",
+            "occurrences_cii": 141,
+            "occurrences_ubl": 61,
+            "oracle": "100 %"
+          }
+        },
+        {
+          "id": "BT-118",
+          "libelle": "Code de catégorie de TVA",
+          "type": "code",
+          "cardinalite": "1..1",
+          "niveau": "B",
+          "cii": "ram:CategoryCode",
+          "ubl": "cac:TaxCategory/cbc:ID",
+          "attributs": [],
+          "mesure": {
+            "date": "2026-11-22",
+            "occurrences_cii": 141,
+            "occurrences_ubl": 61,
+            "oracle": "100 %"
+          }
+        },
+        {
+          "id": "BT-119",
+          "libelle": "Taux de TVA",
+          "type": "pourcentage",
+          "cardinalite": "0..1",
+          "niveau": "B",
+          "cii": "ram:RateApplicablePercent",
+          "ubl": "cac:TaxCategory/cbc:Percent",
+          "attributs": [],
+          "mesure": {
+            "date": "2026-11-22",
+            "occurrences_cii": 140,
+            "occurrences_ubl": 60,
+            "oracle": "100 %"
+          }
+        },
+        {
+          "id": "BT-120",
+          "libelle": "Motif d'exonération",
+          "type": "texte",
+          "cardinalite": "0..1",
+          "niveau": "B",
+          "cii": "ram:ExemptionReason",
+          "ubl": "cac:TaxCategory/cbc:TaxExemptionReason",
+          "attributs": [],
+          "mesure": {
+            "date": "2026-11-22",
+            "occurrences_cii": 41,
+            "occurrences_ubl": 17,
+            "oracle": "100 %"
+          }
+        }
+      ]
+    }
+  ],
+  "calcules": [
+    {
+      "id": "nombre_lignes",
+      "libelle": "Nombre de lignes (groupes et sous-lignes compris)",
+      "type": "entier",
+      "niveau": "A",
+      "cii": "count(rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem)",
+      "ubl": "count(cac:InvoiceLine)",
+      "ubl_creditnote": "count(cac:CreditNoteLine)"
+    }
+  ]
+}

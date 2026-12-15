@@ -1,0 +1,222 @@
+/* Lecteur de factures électroniques — feuille de style unique (CSP : style-src 'self'). WCAG 2.1 AA :
+   contrastes ≥ 4,5:1, focus toujours visible, état jamais exprimé par la seule couleur.
+   Identité visuelle de PPR-Solution (docs/DIRECTION-ARTISTIQUE.md du site) : ivoire, encre, vermillon en aplat
+   seulement (texte encre dessus), vermillon foncé pour le texte accentué ; polices auto-hébergées (polices/). */
+
+@font-face { font-family: "Bricolage Grotesque"; src: url("polices/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("polices/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("polices/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("polices/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("polices/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+
+:root {
+  --ivoire: #f8f7f3;
+  --ivoire-fonce: #efede6;
+  --blanc: #ffffff;
+  --encre: #171717;
+  --encre-douce: #3a3a37;
+  --gris-texte: #5c5b56;      /* 6,3:1 sur ivoire */
+  --trait: #dcdad3;
+  --trait-fort: #8a8983;      /* 3,3:1 : contours */
+  --vermillon: #f05b3f;       /* aplats seulement, texte encre dessus (5,4:1) */
+  --vermillon-texte: #b8391f; /* 5,4:1 sur ivoire */
+  --vermillon-lavis: #fdf1ed;
+  --avertissement: #8a5a00; --avertissement-fond: #f6e7c4;
+  --succes: #1e6b45; --succes-fond: #dcefe3;
+  --bloquant: #a3194a; --bloquant-fond: #f6dce5;
+  --information: #3a3a37; --information-fond: #efede6;
+
+  --police-titre: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --police: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --police-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --r-petit: 6px; --r-moyen: 10px; --r-grand: 14px; --r-panneau: 22px; --r-capsule: 999px;
+  --trait-epais: 1.5px;
+  --largeur: 62rem;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--encre);
+  background: var(--ivoire);
+  overflow-wrap: break-word; /* A-01 */
+}
+
+.evitement { position: absolute; left: -9999px; }
+.evitement:focus { left: 1rem; top: 1rem; background: var(--blanc); padding: .5rem 1rem; z-index: 10; }
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.bandeau, .entete, main, .pied { max-width: var(--largeur); margin: 0 auto; padding-left: clamp(1rem, 4vw, 2rem); padding-right: clamp(1rem, 4vw, 2rem); }
+
+h1, h2, h3 { font-family: var(--police-titre); letter-spacing: -0.015em; line-height: 1.2; }
+h1 { font-size: clamp(1.85rem, 1.3rem + 2.2vw, 2.6rem); font-weight: 700; margin: 0 0 .75rem; }
+h2 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.6rem); font-weight: 650; margin: 2rem 0 1rem; }
+h3 { font-size: 1.2rem; font-weight: 650; margin: 1.25rem 0 .5rem; }
+/* A-01 : au texte agrandi sur petit écran, un mot plus long que la ligne est coupé plutôt que de déborder. */
+h1, h2, h3, summary, .statut, .gravite { overflow-wrap: anywhere; hyphens: auto; }
+
+a { color: var(--encre); text-decoration: underline; text-decoration-color: var(--vermillon); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+a:hover { color: var(--vermillon-texte); }
+
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+/* Titre recevant le focus par programme après la lecture : annoncé, sans cadre visuel. */
+[tabindex="-1"]:focus { outline: none; }
+
+/* --- Bandeau et en-tête ------------------------------------------------------------------- */
+.bandeau { padding-top: 1.25rem; padding-bottom: .5rem; }
+.marque { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.marque-signe { width: 2.4rem; height: 1.3rem; flex: none; }
+.marque-nom { font-family: var(--police-titre); font-weight: 680; font-size: 1.15rem; letter-spacing: -0.02em; }
+.entete { padding-top: 1.5rem; }
+.surtitre { font-family: var(--police-mono); font-size: .85rem; color: var(--vermillon-texte); margin: 0 0 .5rem; }
+.surtitre::before { content: "<"; } .surtitre::after { content: ">"; }
+.chapeau { color: var(--encre-douce); max-width: 46rem; margin: 0 0 1.5rem; }
+
+/* --- Choix du fichier -------------------------------------------------------------------- */
+.depot {
+  position: relative;
+  border: var(--trait-epais) dashed var(--trait-fort);
+  border-radius: var(--r-panneau);
+  background: var(--blanc);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  text-align: center;
+}
+.depot.survol { border-color: var(--encre); border-style: solid; background: var(--vermillon-lavis); }
+/* Le champ natif reste dans la page et reçoit le focus ; c'est son libellé qui est présenté comme un bouton. */
+.fichier { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.depot-libelle { display: grid; justify-items: center; gap: .75rem; cursor: pointer; }
+.depot-action {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .7rem 1.6rem;
+  font-weight: 500; background: var(--vermillon); color: var(--encre);
+  border: var(--trait-epais) solid var(--encre); border-radius: var(--r-capsule);
+}
+.depot-libelle:hover .depot-action { background: var(--encre); color: var(--blanc); }
+.depot:has(.fichier:focus-visible) .depot-action { outline: 3px solid var(--encre); outline-offset: 3px; }
+.depot-aide { color: var(--gris-texte); font-size: .95rem; }
+.cadenas { width: .8rem; height: .95rem; flex: none; color: var(--succes); transform: translateY(2px); }
+.confidentialite { display: flex; gap: .55rem; align-items: baseline; color: var(--encre-douce); font-size: .95rem; margin: .9rem 0 0; }
+
+.etat { font-weight: 600; min-height: 1.5em; margin: 1rem 0; }
+
+/* --- Boutons ----------------------------------------------------------------------------- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.25rem;
+  font: 500 1rem/1.2 var(--police); color: var(--encre); background: transparent;
+  border: var(--trait-epais) solid var(--encre); border-radius: var(--r-capsule); cursor: pointer;
+}
+.bouton:hover { background: var(--blanc); }
+.bouton-principal { background: var(--vermillon); }
+.bouton-principal:hover { background: var(--encre); color: var(--blanc); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0; }
+
+/* --- Résultat : statut et encadrés ------------------------------------------------------- */
+.resultat > h2 { margin-top: 1rem; }
+.statut { display: inline-block; font-weight: 600; font-size: .95rem; padding: .2rem .8rem; border-radius: var(--r-capsule); border: var(--trait-epais) solid; margin: 0 0 1rem; }
+.statut-lu { color: var(--succes); background: var(--succes-fond); }
+.statut-lu_avec_avertissements { color: var(--avertissement); background: var(--avertissement-fond); }
+
+.encadre { border-left: .375rem solid; padding: .75rem 1.25rem; margin: 1rem 0; border-radius: var(--r-moyen); }
+.encadre h3 { margin-top: .25rem; }
+.encadre ul { margin: .25rem 0; padding-left: 1.25rem; }
+.encadre-bloquant { border-color: var(--bloquant); background: var(--bloquant-fond); }
+.encadre-bloquant h3 { color: var(--bloquant); }
+.encadre-avertissement { border-color: var(--avertissement); background: var(--avertissement-fond); }
+.encadre-information { border-color: var(--information); background: var(--information-fond); }
+.gravite, .message { font-weight: 600; }
+
+/* --- Niveau 1 : synthèse ----------------------------------------------------------------- */
+.synthese { background: var(--blanc); border: var(--trait-epais) solid var(--encre); border-radius: var(--r-panneau); padding: 1.25rem clamp(1rem, 3vw, 1.75rem) 1.5rem; }
+.synthese h3 { margin-top: 0; }
+.synthese .donnees { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 1.5rem; }
+.synthese .donnees .ligne { display: block; padding: 0; border: 0; }
+.synthese dt { font-size: .85rem; }
+.synthese dd { font-weight: 600; font-size: 1.1rem; }
+.synthese .ligne-montant dd { font-family: var(--police-titre); font-size: 1.45rem; font-weight: 700; }
+.mentions { padding-left: 1.25rem; color: var(--encre-douce); font-size: .95rem; }
+.mentions li { margin: .25rem 0; }
+
+/* --- Niveau 2 : informations de la facture, rubriques repliables -------------------------- */
+.rubriques { display: grid; gap: .75rem; margin-top: 1.5rem; }
+.parties { display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) { .parties { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.rubrique { background: var(--blanc); border: 1px solid var(--trait); border-radius: var(--r-grand); padding: 0 1.25rem; }
+.rubrique > summary { font-family: var(--police-titre); font-weight: 650; font-size: 1.1rem; padding: .85rem 0; cursor: pointer; }
+.rubrique[open] > summary { border-bottom: 1px solid var(--trait); margin-bottom: .25rem; }
+.rubrique > :last-child { margin-bottom: 1rem; }
+
+/* --- Listes de définitions et tableaux --------------------------------------------------- */
+.donnees { margin: 0; display: grid; gap: 0; }
+.donnees .ligne { display: grid; grid-template-columns: minmax(9rem, 16rem) 1fr; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--trait); }
+.donnees .ligne:last-child { border-bottom: 0; }
+.donnees dt { color: var(--gris-texte); }
+.donnees dd { margin: 0; overflow-wrap: anywhere; }
+.parties .donnees .ligne { grid-template-columns: 1fr; gap: 0; }
+.liste-valeurs { margin: 0; padding-left: 1.1rem; }
+
+.absent { color: var(--gris-texte); font-style: italic; }
+.inattendu { color: var(--avertissement); }
+
+.defilement { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--gris-texte); padding-bottom: .25rem; }
+th, td { border-bottom: 1px solid var(--trait); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--ivoire); font-weight: 600; }
+code { font-family: var(--police-mono); font-size: .85em; overflow-wrap: anywhere; }
+
+/* --- Niveau 3 : détails techniques ------------------------------------------------------- */
+.techniques { margin: 1.5rem 0 0; background: var(--ivoire-fonce); border-radius: var(--r-grand); padding: 0 1.25rem; }
+.techniques > summary { font-weight: 600; padding: .85rem 0; cursor: pointer; }
+.techniques[open] { padding-bottom: 1rem; }
+.techniques h4 { font-family: var(--police-titre); font-size: 1rem; margin: 1.25rem 0 .25rem; }
+.provenance td:first-child { width: 35%; }
+
+/* --- Mention permanente, « À propos », pied de page -------------------------------------- */
+.mention-permanente { color: var(--gris-texte); font-size: .95rem; margin: 2.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--trait); }
+.comprendre { margin-top: 1.5rem; }
+.comprendre h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.comprendre details { border-top: 1px solid var(--trait); padding: .4rem 0; font-size: .95rem; }
+.comprendre details:last-child { border-bottom: 1px solid var(--trait); }
+.comprendre summary { cursor: pointer; font-weight: 500; color: var(--encre-douce); }
+.comprendre details p, .comprendre details ul { margin: .5rem 0; color: var(--encre-douce); }
+.pied { padding-top: 2rem; padding-bottom: 2.5rem; font-size: .95rem; color: var(--gris-texte); }
+.pied p { margin: .25rem 0; }
+
+.note-montant { margin: .9rem 0 0; font-size: .9rem; color: var(--gris-texte); }
+
+@media (max-width: 40rem) {
+  /* Accueil plus compact sur téléphone : la zone de dépôt reste visible sans défiler. */
+  .bandeau { padding-top: .75rem; padding-bottom: 0; }
+  .entete { padding-top: .75rem; }
+  .surtitre { margin-bottom: .25rem; }
+  h1 { font-size: 1.7rem; margin-bottom: .5rem; }
+  .chapeau { margin-bottom: 1rem; }
+  .depot { padding: 1rem; border-radius: var(--r-grand); }
+  .depot-libelle { gap: .5rem; }
+  .donnees .ligne { grid-template-columns: 1fr; gap: .1rem; }
+  .synthese .donnees { grid-template-columns: 1fr 1fr; }
+  .synthese .ligne-large { grid-column: 1 / -1; }
+  /* Une action principale pleine largeur ; les deux autres, plus discrètes, côte à côte. */
+  .actions { gap: .5rem; }
+  .actions .bouton-principal { flex: 1 1 100%; }
+  .actions .bouton:not(.bouton-principal) { flex: 1 1 0; min-height: 2.5rem; padding: .45rem .75rem; font-size: .95rem; border-width: 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  body { background: #fff; }
+  .bandeau, .choix, .actions, .evitement, .comprendre { display: none; }
+  .techniques[open] summary { display: none; }
+}
+
+/* A-01 : un tableau large défile dans son cadre sans élargir la grille qui le contient. */
+.rubriques, .parties { grid-template-columns: minmax(0, 1fr); }
+.rubriques > *, .parties > *, .synthese .donnees > * { min-width: 0; }
+@media (min-width: 48rem) { .parties { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

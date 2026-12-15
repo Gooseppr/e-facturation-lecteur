@@ -1,0 +1,55 @@
+{
+  "$comment": "Règles de reconnaissance du profil déclaré (BT-24), appliquées dans l'ordre (DATA_CONTRACT §4.2). Comparaison exacte, sensible à la casse, après suppression des espaces de début et de fin.",
+  "contrat_version": "1.0.0",
+  "regles": [
+    {
+      "type": "egalite",
+      "valeur": "urn:factur-x.eu:1p0:minimum",
+      "profil": "FACTURX_MINIMUM"
+    },
+    {
+      "type": "egalite",
+      "valeur": "urn:factur-x.eu:1p0:basicwl",
+      "profil": "FACTURX_BASIC_WL"
+    },
+    {
+      "type": "egalite",
+      "valeur": "urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic",
+      "profil": "FACTURX_BASIC"
+    },
+    {
+      "type": "egalite",
+      "valeur": "urn:cen.eu:en16931:2017",
+      "profil": "EN16931"
+    },
+    {
+      "type": "egalite",
+      "valeur": "urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended",
+      "profil": "FACTURX_EXTENDED"
+    },
+    {
+      "type": "egalite",
+      "valeur": "urn:cen.eu:en16931:2017#conformant#urn.cpro.gouv.fr:1p0:extended-ctc-fr",
+      "profil": "EXTENDED_CTC_FR"
+    },
+    {
+      "type": "prefixe",
+      "prefixes": [
+        "urn:cen.eu:en16931:2017:"
+      ],
+      "refus": "LECT_PROFIL_ANCIEN_NON_PRIS_EN_CHARGE"
+    },
+    {
+      "type": "prefixe",
+      "prefixes": [
+        "urn:cen.eu:en16931:2017#compliant#",
+        "urn:cen.eu:en16931:2017#conformant#"
+      ],
+      "profil": "AUTRE_SPECIFICATION_EN16931"
+    }
+  ],
+  "defaut": {
+    "profil": "INCONNU",
+    "diagnostic": "LECT_PROFIL_INCONNU"
+  }
+}

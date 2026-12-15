@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Outil gratuit pour afficher le contenu d'une facture électronique Factur-X, UBL ou CII. Le fichier est lu dans votre navigateur et n'est envoyé nulle part.">
+<title>Lecteur de factures électroniques Factur-X, UBL et CII</title>
+<link rel="stylesheet" href="lecteur-web/lecteur.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="bandeau">
+  <a class="marque" href="https://ppr-solution.fr/" rel="noopener">
+    <svg class="marque-signe" viewBox="0 0 48 26" aria-hidden="true" focusable="false">
+      <rect x="1" y="5" width="26" height="16" rx="8" fill="#fff" stroke="#171717" stroke-width="2"/>
+      <circle cx="9" cy="13" r="3.2" fill="#F05B3F"/>
+      <path d="M27 13h9" stroke="#171717" stroke-width="2"/>
+      <circle cx="41" cy="13" r="5.5" fill="#171717"/>
+    </svg>
+    <span class="marque-nom">PPR-Solution</span>
+  </a>
+</div>
+<header class="entete">
+  <p class="surtitre">Outil gratuit</p>
+  <h1>Lecteur de factures électroniques</h1>
+  <p class="chapeau">Affichez le contenu d'une facture Factur-X (PDF), UBL ou CII (XML). L'outil lit les données du fichier ; il ne contrôle pas la facture.</p>
+</header>
+<main id="contenu">
+  <section class="choix" aria-labelledby="titre-choix">
+    <h2 id="titre-choix" class="invisible">Choisir un fichier</h2>
+    <div class="depot" id="depot">
+      <input id="fichier" class="fichier" type="file" accept=".xml,.pdf,application/xml,text/xml,application/pdf" aria-describedby="depot-aide confidentialite">
+      <label for="fichier" class="depot-libelle">
+        <span class="depot-action">Choisir un fichier</span>
+        <span class="depot-aide" id="depot-aide">ou déposez-le ici. Un seul fichier à la fois : XML ou PDF, 20 Mio au plus.</span>
+      </label>
+    </div>
+    <p id="confidentialite" class="confidentialite"><svg class="cadenas" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span><strong>Votre facture reste sur votre appareil.</strong> Elle est lue dans votre navigateur, n'est envoyée à aucun serveur et rien n'est conservé après fermeture de la page.</span></p>
+  </section>
+
+  <p role="status" aria-live="polite" id="etat" class="etat"></p>
+
+  <section id="resultat" class="resultat" aria-labelledby="titre-resultat" hidden>
+    <h2 id="titre-resultat" tabindex="-1">Résultat de la lecture</h2>
+    <div id="contenu-resultat"></div>
+    <div class="actions" role="group" aria-label="Actions sur le résultat">
+      <button type="button" id="exporter" class="bouton bouton-principal">Télécharger le résultat (JSON)</button>
+      <button type="button" id="autre" class="bouton">Lire un autre fichier</button>
+      <button type="button" id="effacer" class="bouton">Effacer</button>
+    </div>
+  </section>
+
+  <p class="mention-permanente">Lecture des données du fichier. Ce n'est ni une validation, ni un avis de conformité réglementaire.</p>
+
+  <section class="comprendre" aria-labelledby="titre-comprendre">
+    <h2 id="titre-comprendre">À propos de cet outil</h2>
+    <details>
+      <summary>À quoi sert ce lecteur</summary>
+      <ul>
+        <li>Il montre les informations que contient réellement le fichier : numéro, dates, vendeur, acheteur, montants, TVA, et l'endroit du fichier d'où vient chaque donnée.</li>
+        <li>Il signale les informations absentes du fichier et celles qu'il ne sait pas encore lire.</li>
+        <li>Il ne contrôle pas la facture : il ne dit pas si elle respecte la réglementation ni si elle sera acceptée par une plateforme.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Factur-X, UBL, CII</summary>
+      <p>Trois formats de facture électronique. <strong>UBL</strong> et <strong>CII</strong> sont des fichiers XML : des données structurées, lisibles par un logiciel. <strong>Factur-X</strong> est un PDF lisible par une personne, qui contient en pièce jointe un fichier XML au format CII. Un PDF sans cette pièce jointe est une facture PDF classique : ce lecteur ne peut pas en extraire les données.</p>
+    </details>
+    <details>
+      <summary>Profil déclaré</summary>
+      <p>Le niveau de détail que le fichier annonce lui-même (par exemple MINIMUM, BASIC, EN 16931 ou EXTENDED). Le lecteur affiche ce que le fichier déclare ; il ne vérifie pas que le contenu correspond à cette déclaration.</p>
+    </details>
+    <details>
+      <summary>Donnée absente du fichier</summary>
+      <p>L'information n'existe pas dans le fichier. Ce n'est pas un zéro ni une erreur de lecture : selon le profil et le type de facture, certaines informations sont facultatives.</p>
+    </details>
+    <details>
+      <summary>Que montrent les détails techniques ?</summary>
+      <p>Pour chaque donnée, le chemin XML d'où elle a été lue, ainsi que les codes et les données moins courantes. Utile pour comparer avec un autre logiciel ou pour signaler un problème à un prestataire.</p>
+    </details>
+  </section>
+</main>
+<footer class="pied">
+  <p>Outil gratuit proposé par <a href="https://ppr-solution.fr/" rel="noopener">PPR-Solution</a>. Besoin d'aide technique avec vos factures électroniques ou votre site ? <a href="https://ppr-solution.fr/contact.html" rel="noopener">Contacter PPR-Solution</a>.</p>
+  <p><a href="https://ppr-solution.fr/mentions-legales.html" rel="noopener">Mentions légales</a> · <a href="https://ppr-solution.fr/confidentialite.html" rel="noopener">Confidentialité</a> · Version 1.0.0 du lecteur</p>
+</footer>
+<script type="module" src="lecteur-web/src/interface.js"></script>
+</body>
+</html>
