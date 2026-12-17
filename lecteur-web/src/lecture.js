@@ -4,7 +4,7 @@
 
 import { controleStructurel, extrairePieceJointe } from "./pdf-lecture.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "1.0.0";
 const FICHIERS_CONTRAT = ["codes-erreur.json", "correspondances-bt.json", "lecture-facture.schema.json", "limites.json", "profils.json"];
 const NS_UBL_FACTURE = "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2";
 const NS_UBL_AVOIR = "urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2";
