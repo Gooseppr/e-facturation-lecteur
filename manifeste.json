@@ -1,8 +1,8 @@
 {
   "produit": "Lecteur de factures électroniques",
   "version": "1.0.0",
-  "environnement": "preproduction",
-  "commit_source": "81fe94443c7c7445cb078e11a4d7017d3e356c29",
+  "environnement": "production",
+  "commit_source": "5298d3e79e88f47066d15632c89aa62fb0766dc6",
   "fichiers": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "CNAME": "d4fc9231e3665d9a3fccd03e02ed75d86fab3f30f51fc41ea75677601ea960f9",
@@ -15,7 +15,7 @@
     "contrat/lecture-facture.schema.json": "62b68297ec18d7ea01014c3181b393cecd450731218a526bb6929b09c7131891",
     "contrat/limites.json": "069a78458d859159a589db6a6069001cd5ae66318fd9542e088fd31622559ca2",
     "contrat/profils.json": "58ca9c8398e09be9e19c75776021da939ad043e844c6110d0621e934e74998b5",
-    "index.html": "d3e836f8cca83784a96d36a5b634f83021393d906a5dc8dcc94dfccbd34ad618",
+    "index.html": "653aa9ccfe86a4404f509182c847b1f75f0f98f2b80876907071f800a4b9bd97",
     "lecteur-web/lecteur.css": "0d2fef11be3414da506b7e36bdd52119719929d19d601e6f838324b5e4678854",
     "lecteur-web/polices/LICENSE-bricolage-grotesque.txt": "923f4ddf0fd39f9b7794ab0df7332f3d95dc43e8ad7ec2289d6d9e8491177f51",
     "lecteur-web/polices/LICENSE-ibm-plex.txt": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd",
@@ -33,6 +33,6 @@
     "lecteur-web/vendor/pdfjs/SHA256SUMS": "7a53f82d6ff1c068b1784f86bdb16e82bca32b022d7af3441c43ab3f0608b9db",
     "lecteur-web/vendor/pdfjs/pdf.min.mjs": "3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440",
     "lecteur-web/vendor/pdfjs/pdf.worker.min.mjs": "1d39c5a2d65b753af43bd412a18c4468bcdca4c4a08ccbde5da3aab69c82e120",
-    "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    "robots.txt": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
   }
 }
